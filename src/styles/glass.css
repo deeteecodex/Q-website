@@ -1,0 +1,314 @@
+/* Q Smoked-Glass Surfaces, Borders & Ambient Aurora Utilities */
+/* Raycast WA_TranslucentBackground dark-mode feel — restrained, calm, zero glow clutter */
+
+/* Primary frosted translucent panel (Dock v2 / modal shell) */
+.glass-panel {
+    background: linear-gradient(
+      180deg,
+      rgba(22, 22, 26, 0.76) 0%,
+      rgba(13, 13, 13, 0.88) 100%
+    );
+    backdrop-filter: blur(var(--q-blur-glass)) saturate(135%);
+    -webkit-backdrop-filter: blur(var(--q-blur-glass)) saturate(135%);
+    border: 1px solid var(--q-border-rgba);
+    border-radius: var(--q-radius-card);
+    box-shadow: var(--q-shadow-elevated);
+  }
+
+  /* Floating frosted pill mimicking Q's StatusIsland */
+  .glass-pill {
+    background: rgba(13, 13, 13, 0.82);
+    backdrop-filter: blur(var(--q-blur-pill)) saturate(150%);
+    -webkit-backdrop-filter: blur(var(--q-blur-pill)) saturate(150%);
+    border: 1px solid var(--q-border-rgba);
+    border-radius: var(--q-radius-pill);
+    box-shadow: var(--q-shadow-pill);
+  }
+
+  /* Feature & showcase cards (12px radius, crisp 1px white/alpha rim) */
+  .glass-card {
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.03) 0%,
+      rgba(13, 13, 13, 0.92) 38%
+    );
+    backdrop-filter: blur(16px) saturate(125%);
+    -webkit-backdrop-filter: blur(16px) saturate(125%);
+    border: 1px solid var(--q-border-hairline);
+    border-radius: var(--q-radius-card);
+    box-shadow: var(--q-shadow-card);
+    transition:
+      border-color 220ms var(--q-ease-calm),
+      background-color 220ms var(--q-ease-calm),
+      box-shadow 260ms var(--q-ease-calm);
+  }
+
+  .glass-card:hover {
+    border-color: var(--q-border-rgba);
+  }
+
+  /* Subtle recessed tray for UIA previews, media posters, code snippets */
+  .glass-inset {
+    background: rgba(7, 8, 10, 0.72);
+    border: 1px solid var(--q-border-subtle);
+    border-radius: var(--q-radius-inner);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset;
+  }
+
+  /* Secondary smoked-glass button (8px radius) */
+  .glass-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--q-border-rgba);
+    border-radius: var(--q-radius-button);
+    color: var(--q-text);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08) inset;
+    transition:
+      background-color 180ms var(--q-ease-calm),
+      border-color 180ms var(--q-ease-calm),
+      transform 140ms var(--q-ease-spring);
+  }
+
+  .glass-button:hover {
+    background: rgba(255, 255, 255, 0.09);
+    border-color: var(--q-border-strong);
+  }
+
+  .glass-button:active {
+    transform: scale(0.98);
+  }
+
+  /* Primary high-contrast button (Linear/Raycast clean white fill) */
+  .glass-button-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: var(--q-text);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: var(--q-radius-button);
+    color: var(--q-bg);
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.6) inset,
+      0 8px 24px -10px rgba(244, 244, 246, 0.28);
+    transition:
+      background-color 180ms var(--q-ease-calm),
+      transform 140ms var(--q-ease-spring),
+      box-shadow 200ms var(--q-ease-calm);
+  }
+
+  .glass-button-primary:hover {
+    background: #ffffff;
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.8) inset,
+      0 10px 28px -10px rgba(244, 244, 246, 0.36);
+  }
+
+  .glass-button-primary:active {
+    transform: scale(0.98);
+  }
+
+  /* Subtle coral-tinted accent button */
+  .glass-button-accent {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: rgba(255, 97, 97, 0.14);
+    border: 1px solid rgba(255, 97, 97, 0.36);
+    border-radius: var(--q-radius-button);
+    color: #ffd5d5;
+    box-shadow: 0 1px 0 rgba(255, 153, 153, 0.16) inset;
+    transition:
+      background-color 180ms var(--q-ease-calm),
+      border-color 180ms var(--q-ease-calm),
+      transform 140ms var(--q-ease-spring);
+  }
+
+  .glass-button-accent:hover {
+    background: rgba(255, 97, 97, 0.22);
+    border-color: rgba(255, 97, 97, 0.52);
+  }
+
+  .glass-button-accent:active {
+    transform: scale(0.98);
+  }
+
+  /* Compact frosted metadata badge */
+  .glass-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--q-border-hairline);
+    border-radius: var(--q-radius-pill);
+    color: var(--q-text-muted);
+    font-size: 0.75rem;
+    line-height: 1;
+    padding: 0.375rem 0.75rem;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  /* Crisp 1px hairline border / horizontal divider */
+  .glass-hairline {
+    border-color: var(--q-border-hairline);
+  }
+
+  .glass-divider {
+    height: 1px;
+    width: 100%;
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.16) 20%,
+      rgba(255, 255, 255, 0.16) 80%,
+      rgba(255, 255, 255, 0) 100%
+    );
+  }
+
+  /* Top specular highlight edge (echoes Q's subtle border aurora) */
+  .aurora-edge {
+    position: relative;
+  }
+
+  .aurora-edge::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.22) 0%,
+      rgba(255, 97, 97, 0.14) 24%,
+      rgba(255, 255, 255, 0.04) 55%,
+      rgba(255, 255, 255, 0) 100%
+    );
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Restrained ambient aurora washes using exact theme_tokens.json colors */
+.aurora-wash {
+    background-image:
+      radial-gradient(
+        68% 48% at 50% -6%,
+        rgba(255, 97, 97, 0.13) 0%,
+        rgba(255, 97, 97, 0.03) 34%,
+        rgba(7, 8, 10, 0) 70%
+      ),
+      radial-gradient(
+        48% 36% at 18% 12%,
+        rgba(244, 244, 246, 0.06) 0%,
+        rgba(7, 8, 10, 0) 68%
+      ),
+      radial-gradient(
+        44% 34% at 84% 16%,
+        rgba(255, 97, 97, 0.07) 0%,
+        rgba(7, 8, 10, 0) 70%
+      );
+  }
+
+  .aurora-wash-subtle {
+    background-image:
+      radial-gradient(
+        52% 42% at 50% 0%,
+        rgba(244, 244, 246, 0.045) 0%,
+        rgba(255, 97, 97, 0.035) 38%,
+        rgba(7, 8, 10, 0) 74%
+      );
+  }
+
+  .aurora-halo {
+    background: radial-gradient(
+      closest-side,
+      rgba(255, 97, 97, 0.16) 0%,
+      rgba(244, 244, 246, 0.05) 45%,
+      rgba(7, 8, 10, 0) 100%
+    );
+  }
+
+  /* Restrained ambient glow helpers */
+  .glow-accent-subtle {
+    box-shadow: var(--q-shadow-accent);
+  }
+
+  .glow-accent-soft {
+    box-shadow: 0 0 28px -10px rgba(255, 153, 153, 0.24);
+  }
+
+  .glow-success-subtle {
+    box-shadow: 0 0 0 1px rgba(89, 212, 153, 0.22), 0 8px 24px -10px rgba(89, 212, 153, 0.2);
+  }
+
+  .glow-warning-subtle {
+    box-shadow: 0 0 0 1px rgba(255, 197, 51, 0.22), 0 8px 24px -10px rgba(255, 197, 51, 0.18);
+  }
+
+  /* Clean text gradient for restrained headlines */
+  .text-glass-gradient {
+    background: linear-gradient(180deg, #ffffff 0%, #f4f4f6 58%, #9c9c9d 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Hide scrollbars while preserving scroll (Dock v2 feel) */
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Gentle aurora breath animation (paused under reduced-motion) */
+  .animate-aurora-breathe {
+    animation: q-aurora-breathe 14s ease-in-out infinite;
+  }
+
+.animate-state-pulse {
+  animation: q-state-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes q-aurora-breathe {
+  0%,
+  100% {
+    opacity: 0.78;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translate3d(0, -6px, 0) scale(1.03);
+  }
+}
+
+@keyframes q-state-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.58;
+    transform: scale(0.9);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-aurora-breathe,
+  .animate-state-pulse {
+    animation: none !important;
+  }
+}

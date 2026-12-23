@@ -1,1 +1,21 @@
+# Reference materials (local only)
 ref/
+
+# Dependencies
+node_modules/
+
+# Next.js build & static export
+.next/
+out/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Misc & OS
+.DS_Store
+*.tsbuildinfo
+next-env.d.ts
+npm-debug.log*
+.vercel

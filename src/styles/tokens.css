@@ -1,0 +1,99 @@
+/* Q Showcase Design Tokens — mirrors ref/theme_tokens.json */
+
+:root {
+  /* Core palette */
+  --q-bg: #07080a;
+  --q-surface: #0d0d0d;
+  --q-surface-rgba: rgba(13, 13, 13, 0.92); /* surface_alpha: 235 */
+  --q-surface-glass: rgba(13, 13, 13, 0.72);
+  --q-surface-elevated: rgba(20, 20, 24, 0.88);
+  --q-surface-hover: rgba(255, 255, 255, 0.05);
+  --q-surface-active: rgba(255, 255, 255, 0.08);
+
+  /* Crisp white/alpha borders */
+  --q-border: #ffffff;
+  --q-border-rgba: rgba(255, 255, 255, 0.18); /* border_alpha: 45 */
+  --q-border-subtle: rgba(255, 255, 255, 0.09);
+  --q-border-hairline: rgba(255, 255, 255, 0.12);
+  --q-border-strong: rgba(255, 255, 255, 0.24);
+  --q-specular-top: rgba(255, 255, 255, 0.12);
+
+  /* Typography */
+  --q-text: #f4f4f6;
+  --q-text-muted: #9c9c9d;
+  --q-text-subtle: #6e6e73;
+
+  /* Brand & semantic accents */
+  --q-accent: #ff6161;
+  --q-accent-soft: #ff9999;
+  --q-accent-dim: rgba(255, 97, 97, 0.12);
+  --q-accent-glow: rgba(255, 97, 97, 0.22);
+  --q-warning: #ffc533;
+  --q-warning-dim: rgba(255, 197, 51, 0.12);
+  --q-success: #59d499;
+  --q-success-dim: rgba(89, 212, 153, 0.12);
+
+  /* Dynamic Island state colors */
+  --q-state-listening: #ff6161;
+  --q-state-thinking: #cdcdcd;
+  --q-state-speaking: #ff9999;
+  --q-state-notice: #ffc533;
+
+  /* GPU aurora palette */
+  --q-aurora-1: #07080a;
+  --q-aurora-2: #f4f4f6;
+  --q-aurora-3: #ff6161;
+
+  /* Ghost cursor tokens (ghost_cursor.py) */
+  --q-cursor-fill: #121216;
+  --q-cursor-rim: rgba(255, 255, 255, 0.92);
+  --q-cursor-trail: #ff6161;
+
+  /* Radii */
+  --q-radius-pill: 999px;
+  --q-radius-card: 12px;
+  --q-radius-button: 8px;
+  --q-radius-inner: 10px;
+
+  /* Elevation */
+  --q-shadow-pill:
+    0 12px 36px -8px rgba(0, 0, 0, 0.65),
+    0 0 0 1px rgba(255, 255, 255, 0.06) inset,
+    0 1px 0 rgba(255, 255, 255, 0.14) inset;
+  --q-shadow-card:
+    0 10px 32px -12px rgba(0, 0, 0, 0.55),
+    0 1px 0 rgba(255, 255, 255, 0.08) inset;
+  --q-shadow-elevated:
+    0 24px 64px -16px rgba(0, 0, 0, 0.72),
+    0 1px 0 rgba(255, 255, 255, 0.12) inset;
+  --q-shadow-accent:
+    0 0 0 1px rgba(255, 97, 97, 0.24),
+    0 8px 28px -8px rgba(255, 97, 97, 0.22);
+
+  /* Backdrop blur */
+  --q-blur-glass: 20px;
+  --q-blur-pill: 24px;
+
+  /* Calm motion curves */
+  --q-ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --q-ease-calm: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Font stacks: Google Sans first, optional next/font fallback (--font-sans-fallback), then Segoe UI Variable */
+  --font-sans:
+    "Google Sans",
+    var(--font-sans-fallback, "Segoe UI Variable"),
+    "Segoe UI Variable",
+    "Segoe UI",
+    system-ui,
+    -apple-system,
+    sans-serif;
+  --font-mono:
+    var(--font-google-sans-code, "Google Sans Code"),
+    ui-monospace,
+    "Cascadia Code",
+    "SFMono-Regular",
+    Menlo,
+    Monaco,
+    Consolas,
+    monospace;
+}
