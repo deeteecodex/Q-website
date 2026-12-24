@@ -18,11 +18,6 @@ function hasPublicMedia(relativePath: string): boolean {
 export default function HomePage() {
   const hasHeroHuman = hasPublicMedia("hero-human.png");
   const hasHeroQVision = hasPublicMedia("hero-q-vision.png");
-  const mediaAvailability = {
-    loop1: hasPublicMedia("loop-1.mp4"),
-    loop2: hasPublicMedia("loop-2.mp4"),
-    loop3: hasPublicMedia("loop-3.mp4"),
-  };
 
   return (
     <>
@@ -43,7 +38,7 @@ export default function HomePage() {
             />
           </SectionReveal>
           <div className="glass-divider mx-auto max-w-5xl" aria-hidden="true" />
-          <FeatureGrid mediaAvailability={mediaAvailability} />
+          <FeatureGrid />
           <div className="glass-divider mx-auto max-w-5xl" aria-hidden="true" />
           <SectionReveal>
             <PrivacyTable />
