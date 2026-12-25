@@ -189,39 +189,29 @@ export const PRIVACY_ROWS: PrivacyRow[] = [
 
 export interface ArchitectureStep {
   id: string;
-  step: string;
   title: string;
-  module: string;
   detail: string;
 }
 
 export const ARCHITECTURE_STEPS: ArchitectureStep[] = [
   {
     id: "audio",
-    step: "01",
-    title: "Local Whisper + Silero VAD",
-    module: "distil-large-v3 · vad.py",
-    detail: "On-device voice capture, loudness gate, and GPU transcription.",
+    title: "Speech to text",
+    detail: "Whisper transcribes your voice on your PC.",
   },
   {
     id: "uia",
-    step: "02",
-    title: "UIA Text Tree",
-    module: "eyes.py",
-    detail: "Reads visible control id, type, and name only—zero pixels sent.",
+    title: "Reads app controls",
+    detail: "Windows UI Automation identifies buttons, menus, and text fields.",
   },
   {
     id: "brain",
-    step: "03",
-    title: "On-demand llm_backend.py",
-    module: "Ollama / OpenAI-compat / OpenAI",
-    detail: "Swappable router with local SearXNG / DDG Lite web search.",
+    title: "Your choice of model",
+    detail: "Q sends the request to the local or cloud model you choose.",
   },
   {
     id: "cursor",
-    step: "04",
     title: "Ghost Cursor",
-    module: "ghost_cursor.py",
-    detail: "Curved Bezier flight, live bounds verification, ripple click.",
+    detail: "See where Q moves and clicks.",
   },
 ];

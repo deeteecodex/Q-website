@@ -2,11 +2,13 @@ import fs from "node:fs";
 import path from "node:path";
 import { ArchitectureStrip } from "@/components/ArchitectureStrip";
 import { FeatureGrid } from "@/components/FeatureGrid";
+import { FeatureShowcases } from "@/components/FeatureShowcases";
 import { FooterCTA } from "@/components/FooterCTA";
 import { HeroSection } from "@/components/HeroSection";
 import { NavIsland } from "@/components/NavIsland";
 import { PrivacyTable } from "@/components/PrivacyTable";
 import { ClickPathReveal } from "@/motion/ClickPathReveal";
+import { GenieScroll } from "@/motion/GenieScroll";
 import { GhostCursorOverlay } from "@/motion/GhostCursor";
 import { SectionReveal } from "@/motion/SectionReveal";
 
@@ -30,28 +32,31 @@ export default function HomePage() {
 
         <NavIsland />
 
-        <main className="relative">
-          <SectionReveal immediate>
-            <HeroSection
-              hasHeroHuman={hasHeroHuman}
-              hasHeroQVision={hasHeroQVision}
-            />
-          </SectionReveal>
-          <div className="glass-divider mx-auto max-w-5xl" aria-hidden="true" />
-          <FeatureGrid />
-          <div className="glass-divider mx-auto max-w-5xl" aria-hidden="true" />
-          <SectionReveal>
-            <PrivacyTable />
-          </SectionReveal>
-          <div className="glass-divider mx-auto max-w-5xl" aria-hidden="true" />
-          <SectionReveal>
-            <ArchitectureStrip />
-          </SectionReveal>
-        </main>
+        <GenieScroll>
+          <main className="relative">
+            <SectionReveal immediate>
+              <HeroSection
+                hasHeroHuman={hasHeroHuman}
+                hasHeroQVision={hasHeroQVision}
+              />
+            </SectionReveal>
+            <div className="glass-divider mx-auto max-w-5xl" aria-hidden="true" />
+            <FeatureGrid />
+            <FeatureShowcases />
+            <div className="glass-divider mx-auto max-w-5xl" aria-hidden="true" />
+            <SectionReveal>
+              <PrivacyTable />
+            </SectionReveal>
+            <div className="glass-divider mx-auto max-w-5xl" aria-hidden="true" />
+            <SectionReveal>
+              <ArchitectureStrip />
+            </SectionReveal>
+          </main>
 
-        <SectionReveal>
-          <FooterCTA />
-        </SectionReveal>
+          <SectionReveal>
+            <FooterCTA />
+          </SectionReveal>
+        </GenieScroll>
       </ClickPathReveal>
 
       {/* Kept outside ClickPathReveal so the custom cursor is never clipped */}

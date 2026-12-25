@@ -1,6 +1,7 @@
 @import "../styles/tokens.css";
 @import "../styles/glass.css";
 @import "../styles/feature-demos.css";
+@import "../styles/feature-showcases.css";
 
 @tailwind base;
 @tailwind components;

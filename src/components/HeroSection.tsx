@@ -2,6 +2,7 @@ import Image from "next/image";
 import { ArrowDown, ArrowUpRight, ShieldCheck } from "lucide-react";
 import { LiquidReveal } from "@/motion/LiquidReveal";
 import { CreatorStrip } from "./CreatorStrip";
+import { HeroDemo } from "./HeroDemo";
 import { HERO_PREVIEW_ELEMENTS, SITE_CONFIG } from "./siteConfig";
 import { UiaTreeOverlay } from "./UiaTreeOverlay";
 
@@ -260,36 +261,32 @@ export function HeroSection({ hasHeroHuman, hasHeroQVision }: HeroSectionProps) 
         </a>
       </div>
 
-      {/* Main 4K-ready two-layer reveal slot (human view <-> Q UIA vision) */}
-      <div id="demo" className="mt-12 w-full scroll-mt-28 sm:mt-16">
-        <div className="glass-panel aurora-edge relative p-1.5 sm:p-2">
-          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[10px] border border-q-border-subtle bg-q-bg sm:aspect-[16/9]">
-            <LiquidReveal
-              revealLayer={<UiaTreeOverlay hasHeroQVision={hasHeroQVision} />}
-              baseSrc={hasHeroHuman ? "/media/hero-human.png" : undefined}
-              revealSrc={hasHeroQVision ? "/media/hero-q-vision.png" : undefined}
-              radius={148}
-              className="h-full w-full"
-            >
-              {hasHeroHuman ? (
-                <div className="relative h-full w-full bg-[#090a0e]">
-                  <Image
-                    src="/media/hero-human.png"
-                    alt="Clean Windows 11 desktop view as seen by a human"
-                    fill
-                    unoptimized
-                    priority
-                    sizes="(max-width: 1152px) 100vw, 1152px"
-                    className="object-cover"
-                  />
-                </div>
-              ) : (
-                <HeroDesktopPoster />
-              )}
-            </LiquidReveal>
-          </div>
-        </div>
-      </div>
+      <HeroDemo>
+        <LiquidReveal
+          revealLayer={<UiaTreeOverlay hasHeroQVision={hasHeroQVision} />}
+          baseSrc={hasHeroHuman ? "/media/hero-human.png" : undefined}
+          revealSrc={hasHeroQVision ? "/media/hero-q-vision.png" : undefined}
+          radius={148}
+          label="Move across the preview to see Q’s view."
+          className="h-full w-full ![touch-action:pan-y_pinch-zoom]"
+        >
+          {hasHeroHuman ? (
+            <div className="relative h-full w-full bg-[#090a0e]">
+              <Image
+                src="/media/hero-human.png"
+                alt="Clean Windows 11 desktop view as seen by a human"
+                fill
+                unoptimized
+                priority
+                sizes="(max-width: 1152px) 100vw, 1152px"
+                className="object-cover"
+              />
+            </div>
+          ) : (
+            <HeroDesktopPoster />
+          )}
+        </LiquidReveal>
+      </HeroDemo>
     </section>
   );
 }

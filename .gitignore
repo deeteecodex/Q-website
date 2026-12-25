@@ -1,5 +1,6 @@
 # Reference materials (local only)
 ref/
+demo-workspace/
 
 # Dependencies
 node_modules/
@@ -19,3 +20,11 @@ out/
 next-env.d.ts
 npm-debug.log*
 .vercel
+
+# Local editor, Python environment, and logs
+/.idea/
+/.venv/
+/debug.log
+
+# Local video production files (published site clips live in public/media)
+/launch/
